@@ -1,18 +1,21 @@
-def get_response(message):
-    
-    message=message.lower().strip()
-    if 'python' in message:
-       return "Python is a programming language."
-    
-    elif 'java' in message:
-        return "java is a programming language."
-    
-    elif 'c++' in message:
-           return "c++ is a programming language."
+import json
 
-    else:
-        return "Sorry, I don't know that yet."
-     
+def get_response(message):
+    message = message.strip().lower()
+
+    with open("knowledge_base.json", "r") as file:
+        knowledge_base = json.load(file)
+
+    for language, information in knowledge_base.items():
+
+        if language == message:
+            return information["description"]
+
+    return "Sorry, I don't know this programming language yet."
+
+                   
+
+
      
      
 

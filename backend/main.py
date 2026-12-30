@@ -1,4 +1,13 @@
 from chatbot import get_response
 
-result=get_response("c++")
-print(result)
+while True:
+
+    message = input("You: ")
+
+    if message.lower().strip() == "exit":
+        print("Chatbot: Goodbye!")
+        break
+
+    response = get_response(message)
+
+    print("Chatbot:", response)
