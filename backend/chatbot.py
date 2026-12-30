@@ -1,6 +1,18 @@
 def get_response(message):
-    return "Hello"
+    
+    message=message.lower().strip()
+    if 'python' in message:
+       return "Python is a programming language."
+    
+    elif 'java' in message:
+        return "java is a programming language."
+    
+    elif 'c++' in message:
+           return "c++ is a programming language."
 
-if __name__=="__main__":
-    result=get_response("Hello")
-    print(result)
+    else:
+        return "Sorry, I don't know that yet."
+     
+     
+     
+
